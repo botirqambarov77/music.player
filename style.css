@@ -1,0 +1,121 @@
+/* style.css - toza va responsiv uslub */
+
+/* Reset va asosiy */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+:root {
+  --bg: linear-gradient(180deg, #e6fbff 0%, #d8f7f0 100%);
+  --card: #fff;
+  --accent: #ff8a00;
+  --muted: #6b6b6b;
+  --radius: 14px;
+  --glass: rgba(255, 255, 255, 0.7);
+  --shadow: 0 8px 30px rgba(15, 15, 15, 0.08);
+  --max-width: 920px;
+}
+
+/* Body */
+html, body {
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+/* Card wrapper */
+.player-area {
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--glass);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  backdrop-filter: blur(6px);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.title {
+  font-size: 28px;
+  letter-spacing: 0.3px;
+  color: #032427;
+  margin-bottom: 6px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Playlist layout */
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+}
+
+/* Individual song */
+.song {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border-radius: 12px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f1720;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 4px 12px rgba(12, 12, 12, 0.06);
+}
+
+/* Hover & active */
+.song:hover {
+  transform: translateY(-3px);
+}
+.song:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(12, 12, 12, 0.08);
+}
+
+.song.active {
+  border: 2px solid rgba(255, 138, 0, 0.22);
+  background: linear-gradient(90deg, rgba(255, 250, 240, 1), #fff);
+  box-shadow: 0 8px 30px rgba(255, 138, 0, 0.08);
+}
+
+.song::after {
+  content: "▶";
+  font-size: 14px;
+  opacity: 0.18;
+}
+
+/* Floating mini-player (injected by JS) will not overlap on small screens */
+@media (max-width: 640px) {
+  .title { font-size: 22px; }
+  .song { height: 48px; padding: 0 12px; }
+  .player-area { padding: 16px; border-radius: 12px; }
+}
